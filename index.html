@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Brother — Appreciation</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0b1120;
+            --bg-card: #1e293b;
+            --accent-gold: #f59e0b;
+            --accent-blue: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #1e293b 0%, var(--bg-dark) 100%);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Background Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -50px;
+            font-size: 1.4rem;
+            opacity: 0.25;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.3;
+            }
+            80% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        /* Header Section */
+        header {
+            margin-bottom: 2.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-gold);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        h1 span {
+            color: var(--accent-gold);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Opening & Closing Heartfelt Paragraphs */
+        .intro-story,
+        .closing-story {
+            max-width: 780px;
+            margin: 0 auto 3rem;
+            text-align: left;
+            background: rgba(30, 41, 59, 0.45);
+            border-left: 3px solid var(--accent-gold);
+            border-radius: 0 14px 14px 0;
+            padding: 1.5rem 1.8rem;
+        }
+
+        .intro-story p,
+        .closing-story p {
+            color: #e2e8f0;
+            font-size: 1rem;
+            line-height: 1.85;
+            margin-bottom: 1rem;
+        }
+
+        .intro-story p:last-child,
+        .closing-story p:last-child {
+            margin-bottom: 0;
+        }
+
+        .hint {
+            margin-bottom: 2rem;
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            letter-spacing: 0.5px;
+        }
+
+        /* 3D Flip Card Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 380px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        /* Hover on desktop & click toggle on mobile */
+        .flip-card:hover .flip-card-inner,
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Front of Card (Photo + Caption) */
+        .flip-card-front {
+            background-color: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flip-card-front img {
+            width: 100%;
+            height: 82%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-caption {
+            height: 18%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0f172a;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--accent-gold);
+            padding: 0 1rem;
+        }
+
+        /* Back of Card (Appreciation Note) */
+        .flip-card-back {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            color: var(--text-main);
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+        }
+
+        .flip-card-back .icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .flip-card-back h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-gold);
+            font-size: 1.35rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .flip-card-back p {
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: #cbd5e1;
+        }
+
+        /* Main Appreciation Letter Box */
+        .letter-section {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            text-align: left;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .letter-section h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-gold);
+            font-size: 1.9rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .letter-section p {
+            color: #e2e8f0;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .signature {
+            margin-top: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--accent-blue);
+        }
+
+        /* Interactive Fist-Bump / Salute Button */
+        .salute-btn {
+            background: linear-gradient(135deg, var(--accent-gold), #d97706);
+            color: #0f172a;
+            border: none;
+            padding: 1rem 2.2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.3);
+        }
+
+        .salute-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(245, 158, 11, 0.45);
+        }
+
+        .salute-btn:active {
+            transform: scale(0.97);
+        }
+
+        #salute-message {
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            min-height: 1.5rem;
+        }
+
+        footer {
+            margin-top: 4rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background Icons -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="badge">Day One • Brotherhood</div>
+            <h1>Respect &amp; Appreciation, <span>Bro</span></h1>
+            <p class="subtitle">
+                We don't always say it out loud, so I built this page to give you your flowers. 
+                Thank you for always having my back, keeping me grounded, and being a real one since day one.
+            </p>
+        </header>
+
+        <!-- Two Heartfelt Paragraphs Before the Pictures -->
+        <section class="intro-story">
+            <p>
+                Before you even look at the pictures, I just wanted to take a second to tell you how much you truly mean to me. Real brotherhood isn't just about sharing a title or hanging out when things are good—it's about showing up when it counts, speaking truth, and holding each other down through every season and i created this just to show you the appreciation i have for you. I love you my dawg , i hold you to the highest level and my profound respect for you is beyond , i just wanted to let you know how much you mean to you and you becoming my brother, my family is one best things that has happened in my life i may not say it alot or show it but i truly appreciate everything you have done for me. Being there when i needed to talk, listening and not judging or just being there and they say when days are dark friends are few but i got a brother who is a star that shines brightest even in the dark and you letting me into your family is somethinng i will forever cherish and hold close to my heart and i know i say it alot but you are the epitome of what a borther should be and anyone would be lucky to call you a brother i love you forever and always my dawg.
+            </p>
+            <p>
+                You've been there for me in ways I can't always put into words, and seeing the man and hustler you are pushes me to want better for myself too. Every memory we've built is something I genuinely value more than you know.
+            </p>
+        </section>
+
+        <p class="hint">👆 Tap or hover over any photo card to flip it</p>
+
+        <!-- 3D Flip Card Photo Gallery -->
+        <section class="gallery-grid">
+            
+            <!-- Card 1 -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="image1.jpeg" alt="Memory 1">
+                        <div class="card-caption">Always Having My Back</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <div class="icon">🛡️</div>
+                        <h3>My Day One</h3>
+                        <p>No matter what situation I'm in, I know I can count on you without second-guessing. Having a brother like you makes life a whole lot easier.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="image2.jpeg" alt="Memory 2">
+                        <div class="card-caption">Unmatched Laughs</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <div class="icon">🔥</div>
+                        <h3>Best Memories</h3>
+                        <p>From the stupidest jokes to the late-night talks, nobody matches the energy when we link up. Appreciate every single moment.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="image3.jpeg" alt="Memory 3">
+                        <div class="card-caption">A Brother</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <div class="icon">🏆</div>
+                        <h3>Proverbs 27:17 - As iron sharpens iron, so one person sharpens another</h3>
+                        <p>On this special day you were with me to experience it and i just want to thank you for all you did for because without you i would have never been able to attend this graduation and for that i will forever be in your debt and you dont know how much i love and appreciate you my dawg thank you so much.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="image4.jpeg" alt="Memory 4">
+                        <div class="card-caption">My owens</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <div class="icon">🏆</div>
+                        <h3>chefes</h3>
+                        <p>Thank you for all the good times we spent together and calling me your brother and making me your family i will forever cherish you my dawgs you guys mean alot to me than you know.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="image5.jpeg" alt="Memory 5">
+                        <div class="card-caption">Big Boss</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <div class="icon">🏆</div>
+                        <h3>Nja Yami</h3>
+                        <p>Nja yami , my grootman thank you for always being there for me everytime i need you may you continue to grow and shine and know im always proud of you in the smallest wins and your biggest ones.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="image6.jpeg" alt="Memory 6">
+                        <div class="card-caption">Star Player</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <div class="icon">🏆</div>
+                        <h3>Top Dawg</h3>
+                        <p>My dawggy dawg never stop being who you are even if they try to dim your spark i know you always outshine them and i know your hard work will pay off in the end cause theres no greater hustler i know than you.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- One Heartfelt Paragraph After the Pictures -->
+        <section class="closing-story">
+            <p>
+                Looking back at all these moments reminds me how blessed I am to have real brotherhood in my corner—no matter how much time passes or how hectic life gets, the bond stays solid and I'll always be cheering for your wins like they're my own and always know nja yami i will always be there for you whether its to listen or just to spend time you can always count on me come rain or shine im always one phone call away and never give up my dawg because i know there are days to want to give up or scream your problems to the whole world but you cant but i know you are the strongest soldier i know who can bench press houses and lift cars with one finger so you dont give up. Shine bright my dawg let your spark and faith guide you and i know you will succeed in everything you do.
+            </p>
+        </section>
+
+        <!-- Written Appreciation Note -->
+        <section class="letter-section">
+            <h2>A Quick Note For You</h2>
+            <p>
+                Bro, life gets busy and we get caught up in our own grinds, so it's easy to forget to pause and say thank you. 
+                Whether it's solid advice when things get tough, loyalty that never switches up, or just being someone I can always trust—I genuinely appreciate everything you do.
+            </p>
+            <p>
+                Keep winning, keep pushing forward, and know that I've always got your corner just like you've always had mine.
+            </p>
+            <div class="signature">— Your Brother</div>
+        </section>
+
+        <!-- Interactive Button -->
+        <button class="salute-btn" onclick="triggerSalute()">Send Respect 👊🏽</button>
+        <div id="salute-message"></div>
+
+        <footer>
+            Built with appreciation • Brotherhood for life
+        </footer>
+    </div>
+
+    <script>
+        // 1. Generate subtle floating brotherly icons in the background
+        const particlesContainer = document.getElementById('particles');
+        const icons = ['🛡️', '⭐', '👊🏽', '🔥', '🏆', '⚡'];
+
+        for (let i = 0; i < 18; i++) {
+            const span = document.createElement('span');
+            span.classList.add('particle');
+            span.innerText = icons[Math.floor(Math.random() * icons.length)];
+            span.style.left = Math.random() * 100 + 'vw';
+            span.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            span.style.animationDelay = (Math.random() * 10) + 's';
+            particlesContainer.appendChild(span);
+        }
+
+        // 2. Interactive button burst effect
+        function triggerSalute() {
+            const msg = document.getElementById('salute-message');
+            const messages = [
+                "Respect locked in! Appreciate you bro 👊🏽🔥",
+                "Day ones forever. Much love! 🛡️⚡",
+                "Salute to a real one! 🏆👊🏽"
+            ];
+            msg.innerText = messages[Math.floor(Math.random() * messages.length)];
+
+            // Create a quick burst of icons from the bottom
+            for (let i = 0; i < 15; i++) {
+                const burst = document.createElement('span');
+                burst.classList.add('particle');
+                burst.innerText = icons[Math.floor(Math.random() * icons.length)];
+                burst.style.left = (20 + Math.random() * 60) + 'vw';
+                burst.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                burst.style.opacity = '0.8';
+                particlesContainer.appendChild(burst);
+
+                setTimeout(() => burst.remove(), 4500);
+            }
+        }
+    </script>
+</body>
+</html>
